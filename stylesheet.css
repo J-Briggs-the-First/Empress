@@ -1,0 +1,173 @@
+/* Empress — top bar */
+.empress-indicator {
+  -natural-hpadding: 10px;
+  -minimum-hpadding: 6px;
+}
+
+.empress-box {
+  spacing: 6px;
+}
+
+.empress-text .empress-line1,
+.empress-text .empress-line2 {
+  font-feature-settings: "tnum";
+}
+
+.empress-text.empress-two-lines .empress-line1 {
+  font-size: 0.86em;
+}
+
+.empress-text.empress-two-lines .empress-line2 {
+  font-size: 0.74em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.empress-art {
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.empress-art-empty .empress-art-fallback {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.empress-app-icon {
+  icon-size: 16px;
+}
+
+.empress-status-icon {
+  icon-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.empress-controls {
+  spacing: 0;
+}
+
+.empress-control,
+.empress-rich-toggle {
+  padding: 2px 3px;
+  border-radius: 6px;
+}
+
+.empress-control:hover,
+.empress-rich-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.empress-control:active,
+.empress-rich-toggle:active {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.empress-control .empress-control-icon {
+  icon-size: 14px;
+}
+
+.empress-rich-toggle .empress-control-icon {
+  icon-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Empress — popup
+ * The popup follows the shell theme (light or dark), so it avoids fixed text colours:
+ * secondary text is dimmed with actor opacity, and backgrounds use neutral translucent grey. */
+.empress-card-item {
+  padding: 8px 12px 4px;
+}
+
+.empress-card-item:hover,
+.empress-card-item:focus {
+  background-color: transparent;
+}
+
+.empress-card {
+  spacing: 4px;
+}
+
+.empress-popup-art-button {
+  margin-bottom: 10px;
+  border-radius: 12px;
+}
+
+.empress-popup-art {
+  border-radius: 12px;
+  background-color: rgba(128, 128, 128, 0.16);
+}
+
+.empress-popup-art-button:focus .empress-popup-art {
+  border: 2px solid rgba(128, 128, 128, 0.6);
+}
+
+/* Sits on top of the artwork, so fixed colours are fine here. */
+.empress-art-hint {
+  spacing: 6px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.empress-popup-title,
+.empress-popup-subtitle,
+.empress-popup-meta {
+  text-align: center;
+}
+
+.empress-popup-title {
+  font-weight: bold;
+  font-size: 1.15em;
+}
+
+.empress-popup-meta {
+  font-size: 0.9em;
+}
+
+.empress-progress {
+  margin-top: 8px;
+  spacing: 2px;
+}
+
+.empress-time {
+  font-size: 0.8em;
+  font-feature-settings: "tnum";
+}
+
+.empress-popup-controls {
+  spacing: 12px;
+  margin-top: 4px;
+}
+
+.empress-popup-button {
+  padding: 8px;
+  border-radius: 99px;
+}
+
+.empress-popup-button .popup-menu-icon {
+  icon-size: 16px;
+}
+
+.empress-popup-button.empress-flat {
+  background-color: transparent;
+}
+
+.empress-popup-button.empress-flat:hover,
+.empress-popup-button.empress-flat:focus {
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+.empress-popup-button.empress-flat:active {
+  background-color: rgba(128, 128, 128, 0.32);
+}
+
+.empress-popup-button.empress-play {
+  padding: 12px;
+}
+
+.empress-popup-button.empress-play .popup-menu-icon {
+  icon-size: 20px;
+}

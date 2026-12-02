@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="empress">
+  <enum id="org.gnome.shell.extensions.empress.PanelBox">
+    <value nick="left" value="0"/>
+    <value nick="center" value="1"/>
+    <value nick="right" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.PausedBehaviour">
+    <value nick="show" value="0"/>
+    <value nick="dim" value="1"/>
+    <value nick="hide" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.Overflow">
+    <value nick="ellipsize" value="0"/>
+    <value nick="marquee" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.Selection">
+    <value nick="auto" value="0"/>
+    <value nick="preferred" value="1"/>
+    <value nick="pinned" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.ClickAction">
+    <value nick="none" value="0"/>
+    <value nick="popup" value="1"/>
+    <value nick="play-pause" value="2"/>
+    <value nick="toggle-rich" value="3"/>
+    <value nick="raise" value="4"/>
+    <value nick="next" value="5"/>
+    <value nick="previous" value="6"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.ScrollAction">
+    <value nick="none" value="0"/>
+    <value nick="volume" value="1"/>
+    <value nick="track" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.empress.SpotifyAds">
+    <value nick="label" value="0"/>
+    <value nick="hide" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.empress" path="/org/gnome/shell/extensions/empress/">
+
+    <!-- Placement -->
+    <key name="panel-box" enum="org.gnome.shell.extensions.empress.PanelBox">
+      <default>'left'</default>
+      <summary>Top bar section</summary>
+    </key>
+    <key name="panel-position" type="i">
+      <range min="-1" max="50"/>
+      <default>-1</default>
+      <summary>Position within the section</summary>
+      <description>-1 places Empress automatically (after Activities in the left section).</description>
+    </key>
+
+    <!-- Behaviour -->
+    <key name="hide-when-idle" type="b">
+      <default>true</default>
+      <summary>Hide when no player is active</summary>
+    </key>
+    <key name="paused-behaviour" enum="org.gnome.shell.extensions.empress.PausedBehaviour">
+      <default>'dim'</default>
+      <summary>How paused media is shown</summary>
+    </key>
+    <key name="hide-paused-after" type="i">
+      <range min="0" max="3600"/>
+      <default>0</default>
+      <summary>Hide after being paused for this many seconds (0 = never)</summary>
+    </key>
+    <key name="max-width-chars" type="i">
+      <range min="8" max="200"/>
+      <default>48</default>
+      <summary>Maximum text length in characters</summary>
+    </key>
+    <key name="overflow-mode" enum="org.gnome.shell.extensions.empress.Overflow">
+      <default>'ellipsize'</default>
+      <summary>How long text is handled</summary>
+    </key>
+    <key name="marquee-speed" type="i">
+      <range min="5" max="200"/>
+      <default>30</default>
+      <summary>Scrolling speed in pixels per second</summary>
+    </key>
+
+    <!-- Layouts: each entry is a field id or a JSON object string -->
+    <key name="panel-fields-music" type="as">
+      <default>['artist', 'title']</default>
+      <summary>Panel fields for music</summary>
+    </key>
+    <key name="panel-fields-video" type="as">
+      <default>['artist', 'title', 'episode-code', 'year']</default>
+      <summary>Panel fields for video</summary>
+    </key>
+    <key name="detail-fields-music" type="as">
+      <default>['title', 'artist', 'album', 'station', 'year']</default>
+      <summary>Expanded-view fields for music</summary>
+    </key>
+    <key name="detail-fields-video" type="as">
+      <default>['title', 'artist', 'episode-code', 'episode-title', 'year', 'player']</default>
+      <summary>Expanded-view fields for video</summary>
+    </key>
+    <key name="separator" type="s">
+      <default>' — '</default>
+      <summary>Text placed between fields</summary>
+    </key>
+
+    <!-- Expanded (rich) view -->
+    <key name="rich-mode" type="b">
+      <default>false</default>
+      <summary>Show the expanded view (artwork and details)</summary>
+    </key>
+    <key name="rich-lines" type="i">
+      <range min="1" max="2"/>
+      <default>1</default>
+      <summary>Number of text lines in the expanded view</summary>
+    </key>
+    <key name="art-size" type="i">
+      <range min="14" max="40"/>
+      <default>24</default>
+      <summary>Artwork size in the top bar (px)</summary>
+    </key>
+    <key name="art-radius" type="i">
+      <range min="0" max="20"/>
+      <default>4</default>
+      <summary>Artwork corner radius (px)</summary>
+    </key>
+    <key name="popup-art-size" type="i">
+      <range min="64" max="400"/>
+      <default>200</default>
+      <summary>Artwork size in the popup (px)</summary>
+    </key>
+
+    <!-- Players -->
+    <key name="selection-mode" enum="org.gnome.shell.extensions.empress.Selection">
+      <default>'auto'</default>
+      <summary>How the displayed player is chosen</summary>
+    </key>
+    <key name="preferred-players" type="as">
+      <default>['spotify', 'vlc', 'mpv']</default>
+      <summary>Player priority (most preferred first)</summary>
+    </key>
+    <key name="pinned-player" type="s">
+      <default>'spotify'</default>
+      <summary>Only player shown when selection mode is “pinned”</summary>
+    </key>
+    <key name="ignored-players" type="as">
+      <default>[]</default>
+      <summary>Players that are never shown</summary>
+    </key>
+    <key name="pause-others" type="b">
+      <default>true</default>
+      <summary>Pause other players when one starts playing</summary>
+    </key>
+    <key name="browser-split-title" type="b">
+      <default>true</default>
+      <summary>Split “Artist - Title” in browser media titles</summary>
+    </key>
+    <key name="clean-titles" type="b">
+      <default>true</default>
+      <summary>Remove tags like “(Official Video)” and “- YouTube”</summary>
+    </key>
+    <key name="parse-filenames" type="b">
+      <default>true</default>
+      <summary>Derive titles from file names when tags are missing</summary>
+    </key>
+    <key name="spotify-ads" enum="org.gnome.shell.extensions.empress.SpotifyAds">
+      <default>'label'</default>
+      <summary>How Spotify advertisements are shown</summary>
+    </key>
+
+    <!-- Controls -->
+    <key name="show-control-previous" type="b">
+      <default>false</default>
+      <summary>Show the previous button in the top bar</summary>
+    </key>
+    <key name="show-control-play-pause" type="b">
+      <default>false</default>
+      <summary>Show the play/pause button in the top bar</summary>
+    </key>
+    <key name="show-control-next" type="b">
+      <default>false</default>
+      <summary>Show the next button in the top bar</summary>
+    </key>
+    <key name="show-rich-toggle" type="b">
+      <default>true</default>
+      <summary>Show the expanded-view toggle button in the top bar</summary>
+    </key>
+    <key name="left-click-action" enum="org.gnome.shell.extensions.empress.ClickAction">
+      <default>'popup'</default>
+      <summary>Left click action</summary>
+    </key>
+    <key name="middle-click-action" enum="org.gnome.shell.extensions.empress.ClickAction">
+      <default>'play-pause'</default>
+      <summary>Middle click action</summary>
+    </key>
+    <key name="right-click-action" enum="org.gnome.shell.extensions.empress.ClickAction">
+      <default>'toggle-rich'</default>
+      <summary>Right click action</summary>
+    </key>
+    <key name="scroll-action" enum="org.gnome.shell.extensions.empress.ScrollAction">
+      <default>'none'</default>
+      <summary>Scroll wheel action</summary>
+    </key>
+
+    <!-- Appearance -->
+    <key name="use-custom-font" type="b">
+      <default>false</default>
+      <summary>Use a custom font</summary>
+    </key>
+    <key name="custom-font" type="s">
+      <default>'Ubuntu Sans 10'</default>
+      <summary>Custom font (Pango description)</summary>
+    </key>
+    <key name="title-bold" type="b">
+      <default>true</default>
+      <summary>Bold first line in the expanded view</summary>
+    </key>
+    <key name="use-custom-color" type="b">
+      <default>false</default>
+      <summary>Use a custom text colour</summary>
+    </key>
+    <key name="custom-color" type="s">
+      <default>'rgb(255,255,255)'</default>
+      <summary>Custom text colour (CSS)</summary>
+    </key>
+    <key name="item-spacing" type="i">
+      <range min="0" max="24"/>
+      <default>6</default>
+      <summary>Spacing between items (px)</summary>
+    </key>
+    <key name="show-player-icon" type="b">
+      <default>false</default>
+      <summary>Show the player's application icon</summary>
+    </key>
+    <key name="show-status-icon" type="b">
+      <default>true</default>
+      <summary>Show a play or pause glyph next to the text</summary>
+    </key>
+
+    <!-- Advanced -->
+    <key name="tmdb-enabled" type="b">
+      <default>false</default>
+      <summary>Look up film and TV posters on TMDB</summary>
+    </key>
+    <key name="tmdb-api-key" type="s">
+      <default>''</default>
+      <summary>TMDB API key (v3) or read access token (v4)</summary>
+    </key>
+    <key name="art-cache-max-mb" type="i">
+      <range min="5" max="1000"/>
+      <default>50</default>
+      <summary>Maximum artwork cache size (MB)</summary>
+    </key>
+    <key name="debug" type="b">
+      <default>false</default>
+      <summary>Write debug messages to the journal</summary>
+    </key>
+  </schema>
+</schemalist>
