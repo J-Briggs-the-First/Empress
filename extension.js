@@ -8,6 +8,7 @@ import {PlayerManager} from './lib/mpris/manager.js';
 import {TmdbClient} from './lib/tmdb.js';
 import {EmpressIndicator} from './lib/ui/indicator.js';
 import {clearIconCache} from './lib/ui/util.js';
+import {clearRatioCache} from './lib/ui/popup.js';
 
 export default class EmpressExtension extends Extension {
     enable() {
@@ -49,6 +50,7 @@ export default class EmpressExtension extends Extension {
         this._art = null;
         this._settings = null;
         clearIconCache();
+        clearRatioCache();
     }
 
     _boxName() {

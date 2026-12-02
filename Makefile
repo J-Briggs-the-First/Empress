@@ -1,4 +1,4 @@
-UUID      := empress@local
+UUID      := empress@j-briggs-the-first.github.io
 EXT_DIR   := $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 
 .PHONY: all schemas test check install uninstall pack enable disable prefs logs clean
@@ -30,7 +30,7 @@ uninstall:
 pack: schemas
 	@mkdir -p dist  # gnome-extensions pack crashes if the output directory is missing
 	gnome-extensions pack --force --out-dir=dist \
-		--extra-source=lib --extra-source=icons \
+		--extra-source=lib --extra-source=icons --extra-source=LICENSE \
 		--schema=schemas/org.gnome.shell.extensions.empress.gschema.xml .
 
 enable:

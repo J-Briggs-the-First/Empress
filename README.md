@@ -61,7 +61,7 @@ Under **Advanced** you can enable poster lookups on [TMDB](https://www.themovied
 ```bash
 make test     # unit tests (gjs) for file-name parsing, player adapters and the formatter
 make check    # syntax-check every module (needs node)
-make pack     # build dist/empress@local.shell-extension.zip
+make pack     # build dist/empress@j-briggs-the-first.github.io.shell-extension.zip
 make logs     # follow GNOME Shell's log; enable "Debug logging" in Advanced for more detail
 ```
 
@@ -83,3 +83,7 @@ lib/art.js, lib/tmdb.js artwork cache and optional poster lookup
 lib/ui/                 top-bar indicator, popup, scrolling label
 lib/prefs/              reusable preference widgets (reorderable lists, field editor)
 ```
+
+## License
+
+GPL-3.0-or-later. See `LICENSE`.

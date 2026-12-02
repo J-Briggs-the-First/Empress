@@ -1,5 +1,5 @@
 {
-  "uuid": "empress@local",
+  "uuid": "empress@j-briggs-the-first.github.io",
   "name": "Empress",
   "description": "Now playing in the top bar. Empress reads MPRIS (D-Bus) from Spotify, VLC, mpv, browsers and other players and shows the track, film or stream in the panel. You can rearrange fields, toggle album art or posters, and use playback controls.",
   "shell-version": [
@@ -9,6 +9,7 @@
     "48"
   ],
   "settings-schema": "org.gnome.shell.extensions.empress",
+  "url": "https://github.com/J-Briggs-the-First/Empress",
   "version": 1,
   "version-name": "1.0.0"
 }
